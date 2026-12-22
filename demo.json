@@ -1,0 +1,15 @@
+{
+  "proposal_revision": "bookstore_metrics_v2",
+  "metrics": [
+    {"metric": "daily_sales", "contract": {"unit": "dollars", "grain": "day", "aggregation": "sum"}},
+    {"metric": "stock_on_hand", "contract": {"unit": "copies", "grain": "day", "aggregation": "sum"}},
+    {"metric": "visits", "contract": {"unit": "visits", "grain": "day", "aggregation": "count"}}
+  ],
+  "expected_consumers": ["daily_summary", "monthly_sales", "inventory_snapshot", "returns_dashboard", "weekly_report"],
+  "requirements": [
+    {"consumer": "daily_summary", "metric": "visits", "contract": {"unit": "visits", "grain": "day", "aggregation": "count"}},
+    {"consumer": "monthly_sales", "metric": "daily_sales", "contract": {"unit": "cents", "grain": "day", "aggregation": "sum"}},
+    {"consumer": "inventory_snapshot", "metric": "stock_on_hand", "contract": {"unit": "copies", "grain": "day", "aggregation": "last"}},
+    {"consumer": "returns_dashboard", "metric": "returns", "contract": {"unit": "copies", "grain": "day", "aggregation": "sum"}}
+  ]
+}
